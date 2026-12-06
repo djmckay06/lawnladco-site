@@ -5,7 +5,6 @@ import {
   GraduationCap,
   BadgeCheck,
   Brain,
-  Bot,
   CalendarCheck,
   Check,
   CircleDollarSign,
@@ -149,14 +148,6 @@ const ecosystem = [
     action: 'Explore LawnBrain',
   },
   {
-    icon: Bot,
-    eyebrow: 'LawnBot · Coming soon',
-    title: 'Your lawn. Our robot.',
-    description: 'Discover our planned robotic mowing subscription, with equipment supplied, installation and ongoing care.',
-    href: '#lawnbot',
-    action: 'Meet LawnBot',
-  },
-  {
     icon: Trophy,
     eyebrow: 'Lawn League',
     title: 'Rate it. Improve it. Climb.',
@@ -224,7 +215,7 @@ function HomePage() {
     try {
       const body = new URLSearchParams({
         'form-name': 'quote-request',
-        subject: fields.service === 'LawnBot - expression of interest' ? 'New LawnBot expression of interest' : 'New Lawn Lad quote request',
+        subject: 'New Lawn Lad quote request',
         ...fields,
       })
       const response = await fetch('/__forms.html', {
@@ -244,11 +235,6 @@ function HomePage() {
 
   const closeMenu = () => setMenuOpen(false)
 
-  const registerLawnBotInterest = () => {
-    setFields((current) => ({ ...current, service: 'LawnBot - expression of interest' }))
-    setFormStatus('idle')
-  }
-
   return (
     <main className="site-shell">
       <header className="site-header">
@@ -264,7 +250,7 @@ function HomePage() {
           <a href="#services">Services</a>
           <a href="#packages">Packages</a>
           <a href={LAWNBRAIN_URL}>LawnBrain</a>
-          <a href="#lawnbot">LawnBot</a>
+          <a href="/lawnbot">LawnBot</a>
           <a href={LAWNLEAGUE_URL}>Lawn League</a>
           <a href={ACADEMY_URL}>Academy</a>
           <a href="/green-fleet">Green Fleet</a>
@@ -328,7 +314,7 @@ function HomePage() {
             <a href="#services" onClick={closeMenu}>Services</a>
             <a href="#packages" onClick={closeMenu}>Packages</a>
             <a href={LAWNBRAIN_URL} onClick={closeMenu}>LawnBrain</a>
-            <a href="#lawnbot" onClick={closeMenu}>LawnBot</a>
+            <a href="/lawnbot" onClick={closeMenu}>LawnBot</a>
             <a href={LAWNLEAGUE_URL} onClick={closeMenu}>Lawn League</a>
             <a href={ACADEMY_URL} onClick={closeMenu}>Lawn Lad Academy</a>
             <a href="/green-fleet" onClick={closeMenu}>Green Fleet</a>
@@ -462,46 +448,6 @@ function HomePage() {
           <span>Improve</span><ArrowRight size={15} />
           <span>Rank</span><ArrowRight size={15} />
           <span>Repeat</span>
-        </div>
-      </section>
-
-      <section id="lawnbot" aria-labelledby="lawnbot-title" className="relative scroll-mt-24 overflow-hidden border-y border-[#d6ac47]/30 bg-[#0c2919] text-white">
-        <div className="pointer-events-none absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:58px_58px]" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-24">
-          <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#d6ac47]/40 bg-[#d6ac47]/10 px-4 py-2 text-xs font-bold uppercase tracking-[.12em] text-[#efcc73]"><Bot size={17} /> Coming soon · Planned for 2027</div>
-            <p className="mb-3 text-sm font-extrabold uppercase tracking-[.16em] text-[#efcc73]">LawnBot by Lawn Lad Co.</p>
-            <h2 id="lawnbot-title" className="font-[Manrope] text-5xl font-extrabold leading-[1] tracking-[-.055em] sm:text-6xl">Your lawn. Our robot.<span className="mt-2 block text-[#d6ac47]">Your weekends back.</span></h2>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-white/75">Meet LawnBot, our next generation of intelligent lawn care. We are developing a robotic mowing subscription that brings automated mowing, professional support and LawnBrain lawn health insights together.</p>
-            <p className="mt-4 text-white/65">No mower to buy. No fuel for the robot. More time to enjoy your lawn.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#contact" onClick={registerLawnBotInterest} className="button button--gold">Register your interest <ArrowRight size={18} /></a>
-              <a href={LAWNBRAIN_URL} className="button button--ghost">Explore LawnBrain <Brain size={18} /></a>
-            </div>
-            <p className="mt-5 text-sm text-white/60">Planned initial rollout: Bargara, Innes Park and Headlands. Registering is free, with no payment or commitment required.</p>
-          </div>
-          <div className="rounded-[30px] border border-white/15 bg-white/[.06] p-6 shadow-2xl sm:p-8">
-            <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-6">
-              <div><p className="text-xs font-bold uppercase tracking-[.14em] text-[#efcc73]">The future of mowing</p><h3 className="mt-2 text-3xl font-extrabold">LawnBot</h3><p className="mt-1 text-sm text-white/60">Designed to work alongside LawnBrain</p></div>
-              <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-[#d6ac47] text-[#0c2919]"><Bot size={36} /></div>
-            </div>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {[
-                ['01', 'Robot supplied', 'Equipment and site setup'],
-                ['02', 'Smarter mowing', 'Battery-powered automated cuts'],
-                ['03', 'Ongoing care', 'Servicing and technical support'],
-                ['04', 'LawnBrain insights', 'Optional lawn health and care plans'],
-              ].map(([number, title, detail]) => (
-                <div key={number} className="rounded-2xl border border-white/10 bg-black/15 p-5">
-                  <span className="text-xs font-black tracking-[.16em] text-[#d6ac47]">{number}</span>
-                  <strong className="mt-3 block text-lg">{title}</strong>
-                  <p className="mt-1 text-sm text-white/60">{detail}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-5 rounded-2xl border border-[#d6ac47]/25 bg-[#d6ac47]/10 p-4 text-sm text-white/75">LawnBrain thinks. LawnBot mows. Lawn Lad Co. delivers.</p>
-            <p className="mt-3 text-xs leading-5 text-white/55">Concept features only. Packages, pricing, lawn eligibility and launch timing will be confirmed before bookings open.</p>
-          </div>
         </div>
       </section>
 
@@ -809,7 +755,7 @@ function HomePage() {
               <input type="hidden" name="subject" value="New Lawn Lad quote request" />
               <div className="form-heading">
                 <div><CircleDollarSign /></div>
-                <span>{fields.service === 'LawnBot - expression of interest' ? 'LawnBot expression of interest' : 'Free, no-obligation quote'}</span>
+                <span>Free, no-obligation quote</span>
               </div>
 
               <div className="field-row">
@@ -825,7 +771,6 @@ function HomePage() {
                     <option>Premium package</option>
                     <option>Lawn renovation</option>
                     <option>Equipment hire</option>
-                    <option>LawnBot - expression of interest</option>
                     <option>Not sure yet</option>
                   </select>
                 </label>
@@ -836,7 +781,7 @@ function HomePage() {
               {formStatus === 'error' && <p className="form-error" role="alert">Something went wrong. Please try again or call 0431 913 822.</p>}
 
               <button className="button button--gold form-submit" type="submit" disabled={formStatus === 'submitting'}>
-                {formStatus === 'submitting' ? 'Sending request…' : fields.service === 'LawnBot - expression of interest' ? 'Register my interest' : 'Request my free quote'}
+                {formStatus === 'submitting' ? 'Sending request…' : 'Request my free quote'}
                 {formStatus !== 'submitting' && <ArrowRight size={18} />}
               </button>
               <p className="form-fineprint"><ShieldCheck size={14} /> Your details stay private. No spam, ever.</p>
@@ -860,7 +805,6 @@ function HomePage() {
           <a href="#services">Services</a>
           <a href="#packages">Packages</a>
           <a href={LAWNBRAIN_URL}>LawnBrain</a>
-          <a href="#lawnbot">LawnBot</a>
           <a href={LAWNLEAGUE_URL}>Lawn League</a>
           <a href="/shop">Shop</a>
           <a href="/shop#adventures">Children’s books &amp; cards</a>
