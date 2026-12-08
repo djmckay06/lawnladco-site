@@ -81,6 +81,7 @@ function GreenFleetPage() {
           <nav className="hidden items-center gap-8 text-xs font-bold uppercase tracking-[0.12em] lg:flex">
             <a className="transition hover:text-[#efcc73]" href="/">Home</a>
             <a className="text-[#efcc73]" href="/green-fleet">Green Fleet</a>
+            <a className="transition hover:text-[#efcc73]" href="/lawn-guide">LawnGuide</a>
             <a className="transition hover:text-[#efcc73]" href="/#services">Services</a>
             <a className="transition hover:text-[#efcc73]" href="/#contact">Contact</a>
           </nav>
@@ -107,6 +108,7 @@ function GreenFleetPage() {
             <div className="mx-auto grid max-w-7xl gap-1">
               <a className="rounded-lg px-3 py-3 hover:bg-white/5" href="/">Home</a>
               <a className="rounded-lg bg-white/5 px-3 py-3 text-[#efcc73]" href="/green-fleet">Green Fleet</a>
+              <a className="rounded-lg px-3 py-3 hover:bg-white/5" href="/lawn-guide">LawnGuide</a>
               <a className="rounded-lg px-3 py-3 hover:bg-white/5" href="/#services">Services</a>
               <a className="rounded-lg px-3 py-3 hover:bg-white/5" href="/#contact">Contact</a>
             </div>

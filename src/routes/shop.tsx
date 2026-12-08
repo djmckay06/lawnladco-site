@@ -57,6 +57,7 @@ function ShopPage() {
         </a>
         <div className="shop-header__right">
           <span className="shop-header__status"><i /> Inaugural collection live</span>
+          <a href="/lawn-guide" className="shop-back">Free LawnGuide <ArrowRight size={16} /></a>
           <a href="/" className="shop-back"><ArrowLeft size={16} /> Back to Lawn Lad Co.</a>
         </div>
       </header>

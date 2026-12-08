@@ -249,6 +249,7 @@ function HomePage() {
         <nav className="desktop-nav" aria-label="Primary navigation">
           <a href="#services">Services</a>
           <a href="#packages">Packages</a>
+          <a href="/lawn-guide">LawnGuide</a>
           <a href={LAWNBRAIN_URL}>LawnBrain</a>
           <a href="/lawnbot">LawnBot</a>
           <a href={LAWNLEAGUE_URL}>Lawn League</a>
@@ -313,6 +314,7 @@ function HomePage() {
             <a href="#about" onClick={closeMenu}>Why us</a>
             <a href="#services" onClick={closeMenu}>Services</a>
             <a href="#packages" onClick={closeMenu}>Packages</a>
+            <a href="/lawn-guide" onClick={closeMenu}>LawnGuide</a>
             <a href={LAWNBRAIN_URL} onClick={closeMenu}>LawnBrain</a>
             <a href="/lawnbot" onClick={closeMenu}>LawnBot</a>
             <a href={LAWNLEAGUE_URL} onClick={closeMenu}>Lawn League</a>
@@ -804,6 +806,7 @@ function HomePage() {
           <a href="#about">Why us</a>
           <a href="#services">Services</a>
           <a href="#packages">Packages</a>
+          <a href="/lawn-guide">LawnGuide</a>
           <a href={LAWNBRAIN_URL}>LawnBrain</a>
           <a href={LAWNLEAGUE_URL}>Lawn League</a>
           <a href="/shop">Shop</a>

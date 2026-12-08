@@ -41,6 +41,7 @@ function LawnBotPage() {
           <nav aria-label="Primary navigation" className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-xs font-bold uppercase tracking-[.1em]">
             <a href="/" className="inline-flex items-center gap-2 hover:text-[#efcc73]"><ArrowLeft size={15} /> Home</a>
             <a href="/lawnbrain" className="hover:text-[#efcc73]">LawnBrain</a>
+            <a href="/lawn-guide" className="hover:text-[#efcc73]">LawnGuide</a>
             <a href="/lawnbot" aria-current="page" className="text-[#efcc73]">LawnBot</a>
           </nav>
         </div>

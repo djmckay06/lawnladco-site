@@ -71,6 +71,7 @@ function LawnBrainPage() {
             <a className="transition hover:text-[#efcc73]" href="/">Home</a>
             <a className="text-[#efcc73]" href="/lawnbrain">LawnBrain</a>
             <a className="transition hover:text-[#efcc73]" href="/lawn-league">Lawn League</a>
+            <a className="transition hover:text-[#efcc73]" href="/lawn-guide">LawnGuide</a>
             <a className="transition hover:text-[#efcc73]" href="/green-fleet">Green Fleet</a>
             <a className="transition hover:text-[#efcc73]" href="/#contact">Contact</a>
           </nav>
@@ -238,6 +239,7 @@ function LawnBrainPage() {
           <a href="/" className="inline-flex items-center gap-2 font-bold uppercase tracking-[.1em] text-white/70">
             <ArrowLeft size={14} /> Back to Lawn Lad Co.
           </a>
+          <a href="/lawn-guide" className="font-bold text-[#efcc73]">Free LawnGuide →</a>
           <span>© 2026 Lawn Lad Co. · Good lawns. Done properly.</span>
         </div>
       </footer>
