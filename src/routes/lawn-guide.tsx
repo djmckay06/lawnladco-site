@@ -20,7 +20,7 @@ function LawnGuidePage() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <a href="/" aria-label="Lawn Lad Co. home"><img src="/images/lawn-lad-co-logo.webp" alt="Lawn Lad Co." className="h-16 w-auto" /></a>
           <nav aria-label="LawnGuide navigation" className="flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-bold uppercase tracking-wide">
-            <a href="/">Home</a><a href="/lawn-guide" aria-current="page" className="text-[#efcc73]">LawnGuide</a><a href="/lawnbrain">LawnBrain</a><a href="/lawnbot">LawnBot</a><a href="/lawn-league">Lawn League</a><a href="/#packages">Packages</a><a href="/shop">Shop</a>
+            <a href="/">Home</a><a href="/lawn-guide" aria-current="page" className="text-[#efcc73]">LawnGuide</a><a href="/lawn-calculator">Calculator</a><a href="/lawnbrain">LawnBrain</a><a href="/lawnbot">LawnBot</a><a href="/lawn-league">Lawn League</a><a href="/#packages">Packages</a><a href="/shop">Shop</a>
           </nav>
         </div>
       </header>
@@ -46,6 +46,7 @@ function LawnGuidePage() {
         <p className="section-kicker">The fundamentals · 7 steps</p>
         <h2 className="mt-3 font-[Manrope] text-4xl font-extrabold tracking-tight sm:text-5xl">Learn the basics. <span className="text-[#2e6740]">Grow with confidence.</span></h2>
         <p className="mt-4 max-w-3xl text-lg text-[#58655d]">Start with the grass, soil and conditions you have. This general guide is designed for Australian home lawns; adapt advice to your local climate, turf type and product labels.</p>
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#173f27]/20 bg-[#f3f0e8] p-5"><div><h3 className="font-[Manrope] text-xl font-extrabold">Free application &amp; quote calculator</h3><p className="mt-1 text-sm text-[#58655d]">Enter the lawn area and rate from your product label to work out quantities and estimated costs.</p></div><a href="/lawn-calculator" className="button button--dark">Open calculator</a></div>
         <div className="mt-9 grid gap-5 sm:grid-cols-2">
           {chapters.map(([num,title,body,action]) => <article key={num} className="rounded-2xl border border-[#173f27]/15 bg-white p-6 sm:p-8"><span className="text-sm font-extrabold text-[#2e6740]">{num} / FIELD NOTES</span><h3 className="mt-3 font-[Manrope] text-2xl font-extrabold">{title}</h3><p className="mt-3 leading-7 text-[#58655d]">{body}</p><p className="mt-5 rounded-xl bg-[#f3f0e8] p-4 text-sm leading-6"><strong>Try this: </strong>{action}</p></article>)}
           <article className="rounded-2xl bg-[#173f27] p-6 text-white sm:p-8"><span className="text-sm font-extrabold text-[#efcc73]">NEXT STEP</span><h3 className="mt-3 text-3xl font-extrabold">Make it personal.</h3><p className="mt-4 leading-7 text-white/80">Start a LawnBrain scan for a more tailored starting point, or ask Lawn Lad Co. about hands-on help in our local service area.</p><a href="/lawnbrain" className="mt-6 inline-flex items-center gap-2 font-bold text-[#efcc73]">Explore LawnBrain <ArrowRight size={18}/></a></article>

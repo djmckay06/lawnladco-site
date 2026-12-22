@@ -28,7 +28,7 @@ import {
   X,
   Zap,
 } from 'lucide-react'
-import { useState, type ChangeEvent, type FormEvent, type SVGProps } from 'react'
+import { useEffect, useState, type ChangeEvent, type FormEvent, type SVGProps } from 'react'
 import { ProductFamilyIcon } from '@/ProductFamilyIcon'
 
 function TikTokIcon({ size = 24, className = '', ...props }: SVGProps<SVGSVGElement> & { size?: number | string }) {
@@ -204,6 +204,16 @@ function HomePage() {
   const [fields, setFields] = useState(initialFields)
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
 
+  useEffect(() => {
+    try {
+      const enquiry = sessionStorage.getItem('lawnlad-treatment-enquiry')
+      if (enquiry) {
+        sessionStorage.removeItem('lawnlad-treatment-enquiry')
+        setFields(current => ({ ...current, service: 'Lawn treatment', message: enquiry.slice(0, 2000) }))
+      }
+    } catch { /* Calculator prefill is optional. */ }
+  }, [])
+
   const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFields((current) => ({ ...current, [event.target.name]: event.target.value }))
   }
@@ -250,6 +260,7 @@ function HomePage() {
           <a href="#services">Services</a>
           <a href="#packages">Packages</a>
           <a href="/lawn-guide">LawnGuide</a>
+          <a href="/lawn-calculator">Calculator</a>
           <a href={LAWNBRAIN_URL}>LawnBrain</a>
           <a href="/lawnbot">LawnBot</a>
           <a href={LAWNLEAGUE_URL}>Lawn League</a>
@@ -315,6 +326,7 @@ function HomePage() {
             <a href="#services" onClick={closeMenu}>Services</a>
             <a href="#packages" onClick={closeMenu}>Packages</a>
             <a href="/lawn-guide" onClick={closeMenu}>LawnGuide</a>
+            <a href="/lawn-calculator" onClick={closeMenu}>Lawn application calculator</a>
             <a href={LAWNBRAIN_URL} onClick={closeMenu}>LawnBrain</a>
             <a href="/lawnbot" onClick={closeMenu}>LawnBot</a>
             <a href={LAWNLEAGUE_URL} onClick={closeMenu}>Lawn League</a>
@@ -575,6 +587,10 @@ function HomePage() {
             )
           })}
         </div>
+        <div className="mx-auto mt-8 flex max-w-[1250px] flex-wrap items-center justify-between gap-5 border border-[#173f27]/20 bg-[#f3f0e8] p-5 sm:p-6">
+          <div><h3 className="font-[Manrope] text-xl font-extrabold">Plan your lawn treatment</h3><p className="mt-1 text-sm text-[#58655d]">Calculate application quantities for fertilisers, herbicides and insecticides, plus an estimated treatment cost.</p></div>
+          <a href="/lawn-calculator" className="button button--dark">Open free calculator</a>
+        </div>
       </section>
 
       <section className="renovation-band" id="renovations">
@@ -771,6 +787,7 @@ function HomePage() {
                     <option>Essential package</option>
                     <option>Plus package</option>
                     <option>Premium package</option>
+                    <option>Lawn treatment</option>
                     <option>Lawn renovation</option>
                     <option>Equipment hire</option>
                     <option>Not sure yet</option>
@@ -807,6 +824,7 @@ function HomePage() {
           <a href="#services">Services</a>
           <a href="#packages">Packages</a>
           <a href="/lawn-guide">LawnGuide</a>
+          <a href="/lawn-calculator">Calculator</a>
           <a href={LAWNBRAIN_URL}>LawnBrain</a>
           <a href={LAWNLEAGUE_URL}>Lawn League</a>
           <a href="/shop">Shop</a>
