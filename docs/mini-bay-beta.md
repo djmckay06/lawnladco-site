@@ -14,3 +14,6 @@ The model uses Netlify AI Gateway through the OpenAI SDK (server only). In a tea
 
 ## Verify
 Run `pnpm run build` and `node --test tests/mini-bay.test.mts` (Node 22+). On the deploy preview, test opening and closing the panel on desktop and mobile, then check all shortcut links, AI availability, error fallback, and the actual rate limit. Do not publish until the owner approves the preview.
+
+## Voice dictation
+The microphone uses browser speech recognition (including the WebKit-prefixed variant), set to Australian English. Customers must explicitly start it, grant access if prompted, and review/edit the transcript before sending. Audio is not sent to the LawnBay endpoint; browser speech recognition may use the browser vendor's remote service. Browsers without recognition can still use their keyboard dictation or type. Closing or resetting chat cancels recording; a second tap stops listening. No new AI or transcription service is configured by Lawn Lad Co. Test helper: `node --test tests/mini-bay-dictation.test.mts`.

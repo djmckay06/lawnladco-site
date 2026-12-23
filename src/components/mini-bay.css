@@ -36,3 +36,9 @@
 .mini-bay__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:480px){.mini-bay{right:.65rem;bottom:max(.65rem,env(safe-area-inset-bottom))}.mini-bay__panel{width:calc(100vw - 1.3rem);height:min(560px,calc(100dvh - 94px))}.mini-bay__trigger{min-height:51px;padding:.35rem .65rem .35rem .35rem;gap:.5rem}.mini-bay__trigger-avatar{width:43px;height:43px}.mini-bay__trigger-avatar img{width:54px;height:54px}.mini-bay__trigger>span:nth-child(2){font-size:.82rem}}
 @media(prefers-reduced-motion:no-preference){.mini-bay__trigger:hover{transform:translateY(-2px);transition:transform .15s ease}.mini-bay__panel{animation:mini-bay-in .16s ease-out}@keyframes mini-bay-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+.mini-bay__composer button{min-width:44px;min-height:44px;flex-shrink:0}
+.mini-bay__composer .mini-bay__mic{border:1px solid #c4b68c;background:#fffdf6;color:#173d25}
+.mini-bay__composer .mini-bay__mic[aria-pressed="true"]{background:#a22d35;color:white;border-color:#a22d35}
+.mini-bay__composer .mini-bay__mic:hover:not(:disabled){box-shadow:0 0 0 2px #d6c48e}
+.mini-bay__voice-status{margin:0;padding:.3rem .85rem .35rem;font-size:.73rem;line-height:1.35;color:#55664f;flex:none}
+.mini-bay__voice-status--active{color:#a22d35;font-weight:650}
