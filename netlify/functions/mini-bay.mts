@@ -44,5 +44,5 @@ export default async function handler(req: Request, context: Context = {}) {
 export const config = {
   path: '/api/mini-bay',
   method: 'POST',
-  rateLimit: { action: 'rate_limit', aggregateBy: 'ip', windowSize: 60, windowLimit: 8 },
+  rateLimit: { action: 'rate_limit', aggregateBy: ['ip'], windowSize: 60, windowLimit: 8 },
 }
