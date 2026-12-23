@@ -1,3 +1,4 @@
+import SiteHeader from '../components/SiteHeader'
 import { createFileRoute } from '@tanstack/react-router'
 import { Calculator, Leaf, ShieldCheck, Bug, Copy, CheckCircle2 } from 'lucide-react'
 import { useState } from 'react'
@@ -80,14 +81,7 @@ function LawnCalculatorPage() {
 
   return (
     <main className="min-h-screen bg-[#faf9f5] text-[#122117]">
-      <header className="bg-[#0c2919] text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <a href="/" aria-label="Lawn Lad Co. home"><img src="/images/lawn-lad-co-logo.webp" alt="Lawn Lad Co." className="h-16 w-auto"/></a>
-          <nav aria-label="Calculator navigation" className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-bold">
-            <a href="/">Home</a><a href="/lawn-guide">LawnGuide</a><a href="/lawn-calculator" className="text-[#efcc73]" aria-current="page">Calculator</a><a href="/#contact">Contact</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader page="/lawn-calculator" />
       <section className="bg-[#0c2919] px-5 pb-14 pt-8 text-white sm:px-8 sm:pb-20">
         <div className="mx-auto max-w-6xl">
           <div className="flex items-center gap-2 text-sm font-bold text-[#efcc73]"><Calculator size={20}/> Free lawn care tool</div>

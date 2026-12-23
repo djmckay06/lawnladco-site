@@ -1,3 +1,4 @@
+import SiteHeader from '../components/SiteHeader'
 import { createFileRoute } from '@tanstack/react-router'
 import {
   ArrowLeft,
@@ -55,37 +56,7 @@ const features = [
 function LawnBrainPage() {
   return (
     <main className="min-h-screen bg-[#faf9f5] text-[#122117]">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0c2919] text-white shadow-lg">
-        <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-          <a href="/" className="flex items-center gap-3" aria-label="Lawn Lad Co. home">
-            <img
-              src="/images/lawn-lad-co-logo.webp"
-              alt="Lawn Lad Co."
-              className="h-14 w-auto"
-              width="120"
-              height="104"
-            />
-          </a>
-
-          <nav className="hidden items-center gap-8 text-xs font-bold uppercase tracking-[0.12em] lg:flex">
-            <a className="transition hover:text-[#efcc73]" href="/">Home</a>
-            <a className="text-[#efcc73]" href="/lawnbrain">LawnBrain</a>
-            <a className="transition hover:text-[#efcc73]" href="/lawn-league">Lawn League</a>
-            <a className="transition hover:text-[#efcc73]" href="/lawn-guide">LawnGuide</a>
-            <a className="transition hover:text-[#efcc73]" href="/green-fleet">Green Fleet</a>
-            <a className="transition hover:text-[#efcc73]" href="/#contact">Contact</a>
-          </nav>
-
-          <a
-            href={APP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden min-h-11 items-center gap-2 bg-[#d6ac47] px-5 text-xs font-extrabold uppercase tracking-[.1em] text-[#0c2919] transition hover:bg-[#efcc73] lg:inline-flex"
-          >
-            Launch LawnBrain <ArrowRight size={16} />
-          </a>
-        </div>
-      </header>
+      <SiteHeader page="/lawnbrain" action={{ label: 'Launch LawnBrain', compactLabel: 'Open LawnBrain', href: APP_URL, external: true }} />
 
       <section className="relative overflow-hidden bg-[#0c2919] text-white">
         <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:58px_58px]" />

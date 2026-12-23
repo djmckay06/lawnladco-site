@@ -1,21 +1,18 @@
+import SiteHeader from '../components/SiteHeader'
 import { createFileRoute } from '@tanstack/react-router'
 import {
-  ArrowLeft,
   ArrowRight,
   BatteryCharging,
   BarChart3,
   CheckCircle2,
   Leaf,
   Mail,
-  Menu,
   Phone,
   ShieldCheck,
   Sun,
   Tractor,
-  X,
   Zap,
 } from 'lucide-react'
-import { useState } from 'react'
 
 export const Route = createFileRoute('/green-fleet')({
   head: () => ({
@@ -62,59 +59,10 @@ const partnerBenefits = [
 ]
 
 function GreenFleetPage() {
-  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <main className="min-h-screen bg-[#faf9f5] text-[#122117]">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0c2919] text-white shadow-lg">
-        <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-          <a href="/" className="flex items-center gap-3" aria-label="Lawn Lad Co. home">
-            <img
-              src="/images/lawn-lad-co-logo.webp"
-              alt="Lawn Lad Co."
-              className="h-14 w-auto"
-              width="120"
-              height="104"
-            />
-          </a>
-
-          <nav className="hidden items-center gap-8 text-xs font-bold uppercase tracking-[0.12em] lg:flex">
-            <a className="transition hover:text-[#efcc73]" href="/">Home</a>
-            <a className="text-[#efcc73]" href="/green-fleet">Green Fleet</a>
-            <a className="transition hover:text-[#efcc73]" href="/lawn-guide">LawnGuide</a>
-            <a className="transition hover:text-[#efcc73]" href="/#services">Services</a>
-            <a className="transition hover:text-[#efcc73]" href="/#contact">Contact</a>
-          </nav>
-
-          <div className="hidden items-center gap-3 lg:flex">
-            <a href="mailto:info@lawnladco.com.au" className="inline-flex items-center gap-2 text-sm font-semibold">
-              <Mail size={16} className="text-[#d6ac47]" />
-              info@lawnladco.com.au
-            </a>
-          </div>
-
-          <button
-            type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/20 lg:hidden"
-            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-            onClick={() => setMenuOpen((value) => !value)}
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-
-        {menuOpen && (
-          <nav className="border-t border-white/10 bg-[#0c2919] px-5 py-4 text-sm font-semibold lg:hidden">
-            <div className="mx-auto grid max-w-7xl gap-1">
-              <a className="rounded-lg px-3 py-3 hover:bg-white/5" href="/">Home</a>
-              <a className="rounded-lg bg-white/5 px-3 py-3 text-[#efcc73]" href="/green-fleet">Green Fleet</a>
-              <a className="rounded-lg px-3 py-3 hover:bg-white/5" href="/lawn-guide">LawnGuide</a>
-              <a className="rounded-lg px-3 py-3 hover:bg-white/5" href="/#services">Services</a>
-              <a className="rounded-lg px-3 py-3 hover:bg-white/5" href="/#contact">Contact</a>
-            </div>
-          </nav>
-        )}
-      </header>
+      <SiteHeader page="/green-fleet" />
 
       <section className="relative overflow-hidden bg-[#0c2919] text-white">
         <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:54px_54px]" />

@@ -1,3 +1,4 @@
+import SiteHeader from '../components/SiteHeader'
 import { createFileRoute } from '@tanstack/react-router'
 import {
   ArrowRight,
@@ -14,7 +15,6 @@ import {
   Instagram,
   Mail,
   MapPin,
-  Menu,
   PackageOpen,
   Phone,
   Scissors,
@@ -25,7 +25,6 @@ import {
   Star,
   Tractor,
   Trophy,
-  X,
   Zap,
 } from 'lucide-react'
 import { useEffect, useState, type ChangeEvent, type FormEvent, type SVGProps } from 'react'
@@ -200,7 +199,6 @@ const initialFields = {
 }
 
 function HomePage() {
-  const [menuOpen, setMenuOpen] = useState(false)
   const [fields, setFields] = useState(initialFields)
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
 
@@ -243,133 +241,9 @@ function HomePage() {
     }
   }
 
-  const closeMenu = () => setMenuOpen(false)
-
   return (
     <main className="site-shell">
-      <header className="site-header">
-        <div className="header-left">
-          <a href="#top" className="brand-mark" aria-label="Lawn Lad Co. home">
-            <span className="brand-mark__blade" />
-            <span className="brand-mark__name">Lawn Lad</span>
-            <span className="brand-mark__company">Co.</span>
-          </a>
-        </div>
-
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          <a href="#services">Services</a>
-          <a href="#packages">Packages</a>
-          <a href="/lawn-guide">LawnGuide</a>
-          <a href="/lawn-calculator">Calculator</a>
-          <a href={LAWNBRAIN_URL}>LawnBrain</a>
-          <a href="/lawnbot">LawnBot</a>
-          <a href={LAWNLEAGUE_URL}>Lawn League</a>
-          <a href={ACADEMY_URL}>Academy</a>
-          <a href="/green-fleet">Green Fleet</a>
-          <a href="/shop">Shop</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <div className="header-actions">
-          <div className="header-social" aria-label="Social and contact links">
-            <a
-              href="https://www.instagram.com/lawnladco2026"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram (@thelawnladco2026)"
-            >
-              <Instagram size={16} />
-            </a>
-            <a
-              href="https://www.facebook.com/profile.php?id=61593666958921"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-            >
-              <Facebook size={16} />
-            </a>
-            <a
-              href="https://www.tiktok.com/@thelawnladco"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="TikTok (@thelawnladco)"
-            >
-              <TikTokIcon size={16} />
-            </a>
-            <a
-              href="tel:0431913822"
-              aria-label="Call Lawn Lad Co. on 0431 913 822"
-              title="Call 0431 913 822"
-            >
-              <Phone size={16} />
-            </a>
-          </div>
-          <a className="header-scan" href={LAWN_SCAN_URL}>
-            <Brain size={16} />
-            <span>Scan my lawn</span>
-          </a>
-        </div>
-
-        <button
-          className="menu-button"
-          type="button"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X /> : <Menu />}
-        </button>
-
-        {menuOpen && (
-          <nav className="mobile-nav" aria-label="Mobile navigation">
-            <a href="#about" onClick={closeMenu}>Why us</a>
-            <a href="#services" onClick={closeMenu}>Services</a>
-            <a href="#packages" onClick={closeMenu}>Packages</a>
-            <a href="/lawn-guide" onClick={closeMenu}>LawnGuide</a>
-            <a href="/lawn-calculator" onClick={closeMenu}>Lawn application calculator</a>
-            <a href={LAWNBRAIN_URL} onClick={closeMenu}>LawnBrain</a>
-            <a href="/lawnbot" onClick={closeMenu}>LawnBot</a>
-            <a href={LAWNLEAGUE_URL} onClick={closeMenu}>Lawn League</a>
-            <a href={ACADEMY_URL} onClick={closeMenu}>Lawn Lad Academy</a>
-            <a href="/green-fleet" onClick={closeMenu}>Green Fleet</a>
-            <a href="/shop" onClick={closeMenu}>Shop</a>
-            <a href="#hire" onClick={closeMenu}>Equipment hire</a>
-            <a href="#contact" onClick={closeMenu}>Contact</a>
-            <a className="mobile-nav__call" href="tel:0431913822" onClick={closeMenu}>
-              <Phone size={18} />
-              <span>Call 0431 913 822</span>
-            </a>
-            <div className="mobile-nav__social" aria-label="Social media">
-              <a
-                href="https://www.instagram.com/lawnladco2026"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram (@thelawnladco2026)"
-              >
-                <Instagram size={18} />
-              </a>
-              <a
-                href="https://www.facebook.com/profile.php?id=61593666958921"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-              >
-                <Facebook size={18} />
-              </a>
-              <a
-                href="https://www.tiktok.com/@thelawnladco"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="TikTok (@thelawnladco)"
-              >
-                <TikTokIcon size={18} />
-              </a>
-            </div>
-            <a href={LAWN_SCAN_URL} className="button button--gold" onClick={closeMenu}>Scan my lawn</a>
-            <a href="#contact" className="button button--ghost" onClick={closeMenu}>Get a free quote</a>
-          </nav>
-        )}
-      </header>
+      <SiteHeader />
 
       <section className="hero" id="top">
         <div className="hero__media" aria-hidden="true" />

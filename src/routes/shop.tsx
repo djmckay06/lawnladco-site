@@ -1,6 +1,6 @@
+import SiteHeader from '../components/SiteHeader'
 import { createFileRoute } from '@tanstack/react-router'
 import {
-  ArrowLeft,
   ArrowRight,
   Check,
   Crown,
@@ -49,18 +49,7 @@ const pieces = [
 function ShopPage() {
   return (
     <main className="shop-shell shop-launch">
-      <header className="shop-header">
-        <a href="/" className="shop-brand" aria-label="Back to Lawn Lad Co. home">
-          <span className="shop-brand__blade" />
-          <span>Lawn Lad</span>
-          <small>Co.</small>
-        </a>
-        <div className="shop-header__right">
-          <span className="shop-header__status"><i /> Inaugural collection live</span>
-          <a href="/lawn-guide" className="shop-back">Free LawnGuide <ArrowRight size={16} /></a>
-          <a href="/" className="shop-back"><ArrowLeft size={16} /> Back to Lawn Lad Co.</a>
-        </div>
-      </header>
+      <SiteHeader page="/shop" action={{ label: 'See the collection', compactLabel: 'View collection', href: '#collection' }} />
 
       <section className="launch-hero">
         <div className="launch-hero__copy">

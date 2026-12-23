@@ -1,3 +1,4 @@
+import SiteHeader from '../components/SiteHeader'
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight, Bot, Brain, CheckCircle2, ShieldCheck } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
@@ -35,17 +36,7 @@ function LawnBotPage() {
 
   return (
     <main className="min-h-screen bg-[#faf9f5] text-[#122117]">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0c2919] text-white shadow-lg">
-        <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-          <a href="/" aria-label="Lawn Lad Co. home"><img src="/images/lawn-lad-co-logo.webp" alt="Lawn Lad Co." className="h-14 w-auto" width="120" height="104" /></a>
-          <nav aria-label="Primary navigation" className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-xs font-bold uppercase tracking-[.1em]">
-            <a href="/" className="inline-flex items-center gap-2 hover:text-[#efcc73]"><ArrowLeft size={15} /> Home</a>
-            <a href="/lawnbrain" className="hover:text-[#efcc73]">LawnBrain</a>
-            <a href="/lawn-guide" className="hover:text-[#efcc73]">LawnGuide</a>
-            <a href="/lawnbot" aria-current="page" className="text-[#efcc73]">LawnBot</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader page="/lawnbot" />
       <section id="lawnbot" aria-labelledby="lawnbot-title" className="relative scroll-mt-24 overflow-hidden border-y border-[#d6ac47]/30 bg-[#0c2919] text-white">
         <div className="pointer-events-none absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:58px_58px]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-24">

@@ -1,3 +1,4 @@
+import SiteHeader from '../components/SiteHeader'
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowRight, BookOpen, Download, Sprout } from 'lucide-react'
 
@@ -16,14 +17,7 @@ const checklist = ['Identify my grass type and measure my lawn', 'Check mowing h
 function LawnGuidePage() {
   return (
     <main className="lg-guide bg-[#faf9f5] text-[#122117]">
-      <header className="lg-guide-nav bg-[#0c2919] text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <a href="/" aria-label="Lawn Lad Co. home"><img src="/images/lawn-lad-co-logo.webp" alt="Lawn Lad Co." className="h-16 w-auto" /></a>
-          <nav aria-label="LawnGuide navigation" className="flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-bold uppercase tracking-wide">
-            <a href="/">Home</a><a href="/lawn-guide" aria-current="page" className="text-[#efcc73]">LawnGuide</a><a href="/lawn-calculator">Calculator</a><a href="/lawnbrain">LawnBrain</a><a href="/lawnbot">LawnBot</a><a href="/lawn-league">Lawn League</a><a href="/#packages">Packages</a><a href="/shop">Shop</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader page="/lawn-guide" />
       <section className="lg-guide-hero bg-[#0c2919] text-white">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.1fr_.9fr] lg:py-24">
           <div>
