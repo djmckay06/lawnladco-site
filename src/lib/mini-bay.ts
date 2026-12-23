@@ -8,7 +8,7 @@ const packages = { label: 'Compare maintenance packages', href: '/#packages' }
 const products = { label: 'Explore products', href: '/#products' }
 const academy = { label: 'Visit Lawn Lad Academy', href: 'https://academy.lawnladco.com.au' }
 const answer = (text: string, actions: MiniBayAction[] = []): MiniBayAnswer => ({ text, actions, source: 'guide' })
-export const opening = answer("G'day! I'm Mini Bay, Lawn Lad Co.'s virtual lawn care guide. Ask me about your lawn or choose a shortcut below. Let's get your lawn looking its best!")
+export const opening = answer("G'day! I'm LawnBay, your virtual lawn care mate from Lawn Lad Co.. Ask me about your lawn or choose a shortcut below. Let's get your lawn looking its best!")
 export const suggestions = [
   'What’s wrong with my lawn?',
   'Get a quote',

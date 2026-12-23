@@ -1,6 +1,6 @@
-# Mini Bay Beta
+# LawnBay Beta
 
-Mini Bay is a global, responsive chat guide on the Lawn Lad Co. website. The existing routes, quote form, LawnBrain link, calculator and automation sweep are unchanged.
+LawnBay is a global, responsive chat guide on the Lawn Lad Co. website. The existing routes, quote form, LawnBrain link, calculator and automation sweep are unchanged.
 
 ## Behaviour
 - Recognised questions use local, curated lawn guidance; this requires no model call.

@@ -85,12 +85,12 @@ export default function MiniBay() {
   }
 
   return (
-    <aside className="mini-bay" aria-label="Mini Bay lawn care guide">
+    <aside className="mini-bay" aria-label="LawnBay lawn care guide">
       {open && (
-        <section id="mini-bay-panel" className="mini-bay__panel" aria-label="Chat with Mini Bay">
+        <section id="mini-bay-panel" className="mini-bay__panel" aria-label="Chat with LawnBay">
           <header className="mini-bay__header">
             <div className="mini-bay__avatar"><img src={avatar} alt="" width={70} height={70} /></div>
-            <div className="mini-bay__identity"><strong>Mini Bay <span>Beta</span></strong><small>Virtual lawn care guide</small></div>
+            <div className="mini-bay__identity"><strong>LawnBay <span>Beta</span></strong><small>Your lawn care mate</small></div>
             <button className="mini-bay__icon" onClick={reset} type="button" aria-label="Start a new chat" title="New chat"><RotateCcw size={17}/></button>
             <button className="mini-bay__icon" onClick={close} type="button" aria-label="Close chat"><X size={21}/></button>
           </header>
@@ -103,7 +103,7 @@ export default function MiniBay() {
                   {m.answer.source === 'ai' && <small className="mini-bay__source">AI-generated guidance</small>}
                 </div>)}
             {messages.length === 1 && <div className="mini-bay__suggestions">{suggestions.map(s => <button key={s} type="button" onClick={() => void send(s)}>{s}</button>)}</div>}
-            {busy && <div className="mini-bay__message mini-bay__message--bot" role="status">Mini Bay is thinking…</div>}
+            {busy && <div className="mini-bay__message mini-bay__message--bot" role="status">LawnBay is thinking…</div>}
             <div ref={bottom}/>
           </div>
           <form className="mini-bay__composer" onSubmit={e => { e.preventDefault(); void send(value) }}>
@@ -115,9 +115,9 @@ export default function MiniBay() {
           <p className="mini-bay__privacy">General guidance only. Chat resets on refresh. AI questions may be processed by an AI provider. Please don’t share personal or payment details.</p>
         </section>
       )}
-      <button ref={trigger} className="mini-bay__trigger" type="button" onClick={() => open ? close() : setOpen(true)} aria-label={open ? 'Close Mini Bay chat' : 'Ask Mini Bay'} aria-expanded={open} aria-controls={open ? 'mini-bay-panel' : undefined}>
+      <button ref={trigger} className="mini-bay__trigger" type="button" onClick={() => open ? close() : setOpen(true)} aria-label={open ? 'Close LawnBay chat' : 'Ask LawnBay'} aria-expanded={open} aria-controls={open ? 'mini-bay-panel' : undefined}>
         <span className="mini-bay__trigger-avatar"><img src={avatar} alt="" width={72} height={72}/></span>
-        <span>Ask Mini Bay<small>Here to help</small></span>
+        <span>Ask LawnBay<small>Here to help</small></span>
         {open ? <X size={18}/> : <MessageCircle size={20}/>}
       </button>
     </aside>
