@@ -26,7 +26,7 @@ export const Route = createFileRoute('/lawn-league')({
   component: LawnLeaguePage,
 })
 
-const APP_URL = 'https://lawnbrain.base44.app/#/league?source=lawnladco'
+const APP_URL = 'https://lawnladleague.base44.app'
 
 const features = [
   {
@@ -230,7 +230,7 @@ function LawnLeaguePage() {
               LawnBrain finds the next move. <span className="text-[#d6ac47]">Lawn League tracks the climb.</span>
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/60">
-              The two tools should feel like one system, not two separate apps. That is exactly why they now live inside the Lawn Lad website first.
+              Use LawnBrain for AI lawn guidance, then join the standalone LawnLeague app to enter your rating, compete and track your progress. The two apps currently maintain separate accounts and rating histories.
             </p>
           </div>
 
