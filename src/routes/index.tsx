@@ -107,6 +107,20 @@ const packages = [
       'Annual lawn review',
     ],
   },
+  {
+    name: 'Precision',
+    eyebrow: 'Cylinder mowing',
+    price: '400',
+    fixedPrice: true,
+    description: 'A close, even cylinder cut for fresh stripes and a crisp finish.',
+    features: [
+      'Precision cylinder mowing',
+      'Striped mowing pattern',
+      'Cut height matched to your turf',
+      'Neatly trimmed edges',
+      'Hard-surface blow-down',
+    ],
+  },
 ]
 
 
@@ -471,19 +485,22 @@ function HomePage() {
               <span className="package-card__eyebrow">{plan.eyebrow}</span>
               <h3>{plan.name}</h3>
               <p>{plan.description}</p>
-              <div className="price"><sup>from $</sup><strong>{plan.price}</strong><span>/ month</span></div>
+              <div className="price"><sup>{plan.fixedPrice ? '$' : 'from $'}</sup><strong>{plan.price}</strong><span>/ month</span></div>
               <ul>
                 {plan.features.map((feature) => (
                   <li key={feature}><span><Check size={13} /></span>{feature}</li>
                 ))}
               </ul>
-              <a href="#contact" className={`button ${plan.featured ? 'button--dark' : 'button--outline'}`}>
+              <a href="#contact" onClick={() => {
+                setFields(current => ({ ...current, service: plan.name + ' package' }))
+                if (formStatus === 'success') setFormStatus('idle')
+              }} className={`button ${plan.featured ? 'button--dark' : 'button--outline'}`}>
                 Choose {plan.name} <ArrowRight size={17} />
               </a>
             </article>
           ))}
         </div>
-        <p className="pricing-note">Pricing varies with lawn size, access and condition. We confirm your price before work begins.</p>
+        <p className="pricing-note">Essential, Plus and Premium prices vary with lawn size, access and condition. For Precision, we’ll check that your lawn suits cylinder mowing before booking.</p>
       </section>
 
 
@@ -528,9 +545,7 @@ function HomePage() {
               <div className="field-row">
                 <label>Service
                   <select name="service" value={fields.service} onChange={handleChange}>
-                    <option>Essential package</option>
-                    <option>Plus package</option>
-                    <option>Premium package</option>
+                    {packages.map(plan => <option key={plan.name}>{plan.name} package</option>)}
                     <option>Lawn treatment</option>
                     <option>Lawn renovation</option>
                     <option>Equipment hire</option>
