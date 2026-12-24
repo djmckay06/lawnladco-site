@@ -371,6 +371,12 @@ function HomePage() {
                 </p>
 
                 <p>
+                  <a href="/green-fleet" className="inline-flex items-center gap-2 font-bold underline underline-offset-4">
+                    Explore our Green Fleet project and energy savings calculator <ArrowRight size={16} />
+                  </a>
+                </p>
+
+                <p>
                   What started as <strong>“the lawn kid”</strong> on TikTok has grown into something much bigger: <strong>Lawn Lad Co.</strong> At just 15, I’m taking the next step and turning something I love into a real business, while creating a pathway that I hope can inspire other young people to do the same.
                 </p>
 
