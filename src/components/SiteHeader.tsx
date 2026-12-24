@@ -6,8 +6,10 @@ const groups = [
   { label: 'Lawn care', links: [
     { label: 'Home', href: '/' },
     { label: 'Services', href: '/#services' },
-    { label: 'Packages & pricing', href: '/#packages' },
-    { label: 'Equipment hire', href: '/#hire' },
+    { label: 'LawnLad Care', href: '/#packages' },
+    { label: 'Lawn renovations', href: '/lawn-renovations#renovations' },
+    { label: 'Equipment hire', href: '/lawn-renovations#hire' },
+    { label: 'LawnLad Products', href: '/lawn-renovations#products' },
     { label: 'Contact', href: '/#contact' },
   ] },
   { label: 'Smart lawn tools', links: [
@@ -19,7 +21,7 @@ const groups = [
   ] },
   { label: 'Lawn Lad Co.', links: [
     { label: 'Why choose us', href: '/#about' },
-    { label: 'Academy', href: 'https://academy.lawnladco.com.au' },
+    { label: 'LawnLad Academy', href: 'https://academy.lawnladco.com.au' },
     { label: 'Green Fleet', href: '/green-fleet' },
     { label: 'Shop & Adventures', href: '/shop' },
   ] },

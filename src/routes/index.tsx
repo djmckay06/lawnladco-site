@@ -10,7 +10,6 @@ import {
   CalendarCheck,
   Check,
   CircleDollarSign,
-  Clock3,
   Facebook,
   Heart,
   Instagram,
@@ -24,32 +23,11 @@ import {
   Sparkles,
   Sprout,
   Star,
-  Tractor,
   Trophy,
   Zap,
 } from 'lucide-react'
-import { useEffect, useState, type ChangeEvent, type FormEvent, type SVGProps } from 'react'
-import { ProductFamilyIcon } from '@/ProductFamilyIcon'
-
-function TikTokIcon({ size = 24, className = '', ...props }: SVGProps<SVGSVGElement> & { size?: number | string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={`lucide lucide-tiktok ${className}`}
-      {...props}
-    >
-      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
-    </svg>
-  )
-}
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
+import TikTokIcon from '../components/TikTokIcon'
 
 export const Route = createFileRoute('/')({
   component: HomePage,
@@ -131,17 +109,11 @@ const packages = [
   },
 ]
 
-const equipment = [
-  { icon: Tractor, name: 'Scarifier', price: '200', note: 'Remove thatch & open the canopy' },
-  { icon: Sprout, name: 'Aerator', price: '200', note: 'Relieve compaction & improve roots' },
-  { icon: Shovel, name: 'Topdresser', price: '350', note: 'Spread soil evenly & efficiently' },
-]
 
 const ecosystem = [
   {
     icon: Brain,
-    eyebrow: 'LawnBrain',
-    title: 'Know what your lawn needs.',
+    title: 'LawnBrain',
     description:
       'Upload photos or a short video, get an AI-assisted lawn assessment and turn it into a practical care plan.',
     href: LAWNBRAIN_URL,
@@ -149,17 +121,15 @@ const ecosystem = [
   },
   {
     icon: Trophy,
-    eyebrow: 'Lawn League',
-    title: 'Rate it. Improve it. Climb.',
+    title: 'LawnLeague',
     description:
       'Track your Lawn Rating, measure improvement and see how your lawn stacks up from suburb to Australia.',
     href: LAWNLEAGUE_URL,
-    action: 'Explore Lawn League',
+    action: 'Explore LawnLeague',
   },
   {
     icon: GraduationCap,
-    eyebrow: 'Lawn Lad Academy',
-    title: 'Learn it. Grow it. Master it.',
+    title: 'LawnLad Academy',
     description:
       'Learn practical lawn care with six beginner lessons, field activities, quizzes and a certificate of completion.',
     href: ACADEMY_URL,
@@ -167,17 +137,15 @@ const ecosystem = [
   },
   {
     icon: PackageOpen,
-    eyebrow: 'Lawn Lad Products',
-    title: 'A simpler product system.',
+    title: 'LawnLad Products',
     description:
       'Explore the Lawn Lad range being built around the same needs LawnBrain identifies in your lawn.',
-    href: '/shop',
-    action: 'Visit the shop',
+    href: '/lawn-renovations#products',
+    action: 'Explore the range',
   },
   {
     icon: Sprout,
-    eyebrow: 'Lawn Care',
-    title: 'Leave the upkeep to us.',
+    title: 'LawnLad Care',
     description:
       'Compare monthly packages for regular mowing and edging, seasonal fertilising and year-round lawn care.',
     href: '#packages',
@@ -185,8 +153,7 @@ const ecosystem = [
   },
   {
     icon: Bot,
-    eyebrow: 'LawnBot',
-    title: 'Robotic mowing is coming.',
+    title: 'LawnBot',
     description:
       'Register your interest in our upcoming robotic mowing subscription for Bargara, Innes Park and Headlands.',
     href: '/lawnbot',
@@ -194,19 +161,6 @@ const ecosystem = [
   },
 ]
 
-const productFamilies = [
-  { name: 'FEED', role: 'Core lawn nutrition', group: 'Core range' },
-  { name: 'GREEN', role: 'Colour and iron support', group: 'Core range' },
-  { name: 'ROOT', role: 'Soil and root conditioning', group: 'Core range' },
-  { name: 'HYDRATE', role: 'Wetting and water movement', group: 'Core range' },
-  { name: 'REVIVE', role: 'Recovery and soil tonic', group: 'Core range' },
-  { name: 'PET PEE', role: 'Urine spot recovery and soil support', group: 'Core range' },
-  { name: 'WEED', role: 'Targeted weed control', group: 'Specialist range' },
-  { name: 'BARRIER', role: 'Pre-emergent protection', group: 'Specialist range' },
-  { name: 'GRUB', role: 'Insect treatment', group: 'Specialist range' },
-  { name: 'SHIELD', role: 'Preventative pest protection', group: 'Specialist range' },
-  { name: 'DEFEND', role: 'Disease treatment', group: 'Specialist range' },
-]
 
 const initialFields = {
   name: '',
@@ -222,6 +176,11 @@ function HomePage() {
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
 
   useEffect(() => {
+    const hash = window.location.hash
+    if (['#hire', '#products', '#renovations'].includes(hash)) {
+      window.location.replace('/lawn-renovations' + hash)
+      return
+    }
     try {
       const enquiry = sessionStorage.getItem('lawnlad-treatment-enquiry')
       if (enquiry) {
@@ -336,9 +295,8 @@ function HomePage() {
           {ecosystem.map((item) => {
             const Icon = item.icon
             return (
-              <article className="ecosystem-card" key={item.eyebrow}>
+              <article className="ecosystem-card" key={item.title}>
                 <div className="ecosystem-card__icon"><Icon /></div>
-                <span>{item.eyebrow}</span>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
                 <a href={item.href}>{item.action} <ArrowRight size={16} /></a>
@@ -486,21 +444,12 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="renovation-band" id="renovations">
-        <div className="renovation-band__image" role="img" aria-label="Freshly mown striped green lawn" />
-        <div className="renovation-band__content">
-          <span className="section-kicker section-kicker--light">Built for the Queensland climate</span>
-          <h2>Tired lawn?<br /><em>Let’s bring it back.</em></h2>
-          <p>Heat, compaction, thatch and poor soil can leave even a well-watered lawn struggling. Our renovation process addresses the cause—not just the colour.</p>
-          <div className="process-list">
-            <span><b>01</b> Assess</span>
-            <span><b>02</b> Prepare</span>
-            <span><b>03</b> Renovate</span>
-            <span><b>04</b> Recover</span>
-          </div>
-          <a href="#contact" className="text-link">Plan my lawn renovation <ArrowRight size={17} /></a>
-        </div>
-      </section>
+      <img
+        src="/images/IMG_3910.jpeg"
+        alt="Chequered mowing pattern across a green front lawn"
+        loading="lazy"
+        style={{ display: 'block', width: '100%', height: 'clamp(260px, 39vw, 680px)', objectFit: 'cover', objectPosition: 'center 72%' }}
+      />
 
       <section className="section packages-section" id="packages">
         <div className="section-heading section-heading--centered">
@@ -531,110 +480,6 @@ function HomePage() {
         <p className="pricing-note">Pricing varies with lawn size, access and condition. We confirm your price before work begins.</p>
       </section>
 
-      <section className="products-section" id="products">
-        <div className="section-heading section-heading--split">
-          <div>
-            <span className="section-kicker">Lawn Lad product system</span>
-            <h2>Use what your lawn <em>actually needs.</em></h2>
-          </div>
-          <p>The Lawn Lad range is being developed to work alongside LawnBrain recommendations, with clear roles rather than a shelf full of guesswork.</p>
-        </div>
-
-        <div className="product-grid">
-          {productFamilies.map((product) => (
-            <article className="product-card" key={product.name}>
-              <div className="product-card__top">
-                <div className="product-card__icon"><ProductFamilyIcon code={product.name} /></div>
-                <span>{product.group}</span>
-              </div>
-              <h3>{product.name}</h3>
-              <p>{product.role}</p>
-            </article>
-          ))}
-        </div>
-
-        <div className="product-note">
-          <div>
-            <strong>Product range in development.</strong>
-            <p>Final formulations, pack sizes, pricing, availability, labels and directions will be published before products are offered for sale.</p>
-          </div>
-          <div className="product-note__actions"><a href="/shop" className="button button--dark">Visit the shop <ArrowRight size={17} /></a><a href={LAWN_SCAN_URL} className="button button--outline">Get a LawnBrain recommendation <Brain size={17} /></a></div>
-        </div>
-      </section>
-
-      <section className="equipment-section" id="hire">
-        <div className="section-heading section-heading--split section-heading--light">
-          <div>
-            <span className="section-kicker section-kicker--light">For the weekend lawn warrior</span>
-            <h2>Professional gear.<br /><em>Your project.</em></h2>
-          </div>
-          <p>Commercial renovation machinery available for daily hire. Clean, maintained and ready to work.</p>
-        </div>
-
-        <div className="equipment-showcase">
-          <div className="equipment-showcase__main">
-            <div className="equipment-grid">
-              {equipment.map((item) => {
-                const Icon = item.icon
-                return (
-                  <article className="equipment-card" key={item.name}>
-                    <Icon />
-                    <span>Daily hire</span>
-                    <h3>{item.name}</h3>
-                    <p>{item.note}</p>
-                    <div><strong>${item.price}</strong><small>/ day</small></div>
-                  </article>
-                )
-              })}
-            </div>
-            <div className="equipment-footer">
-              <span><Clock3 size={17} /> Pick-up and return times arranged at booking</span>
-              <a href="#contact" className="button button--gold">Check availability <ArrowRight size={17} /></a>
-            </div>
-          </div>
-
-          <aside className="equipment-reel-card" aria-label="TikTok lawn renovation video reel">
-            <div className="equipment-reel-card__header">
-              <div className="equipment-reel-card__badge">
-                <TikTokIcon size={15} />
-                <span>@thelawnladco</span>
-              </div>
-              <span className="equipment-reel-card__status">
-                <span className="equipment-reel-card__pulse" />
-                In action
-              </span>
-            </div>
-
-            <div className="equipment-reel-card__player-wrap">
-              <iframe
-                src="https://www.tiktok.com/player/v1/7457363623799688456?autoplay=1&loop=1&music_info=0&description=0&rel=0"
-                title="TikTok Reel - Lawn renovation and scarify by @thelawnladco"
-                className="equipment-reel-card__iframe"
-                allow="autoplay; fullscreen; encrypted-media; picture-in-picture; accelerometer; clipboard-write"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
-
-            <div className="equipment-reel-card__info">
-              <div className="equipment-reel-card__text">
-                <strong>Scarifier &amp; Renovation Demo</strong>
-                <p>Watch commercial renovation equipment removing thatch and prepping the lawn turf.</p>
-              </div>
-              <a
-                href="https://www.tiktok.com/@thelawnladco/video/7457363623799688456"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="equipment-reel-card__link"
-                aria-label="View original reel on TikTok (@thelawnladco)"
-              >
-                <span>Watch on TikTok</span>
-                <ArrowRight size={14} />
-              </a>
-            </div>
-          </aside>
-        </div>
-      </section>
 
       <section className="quote-section" id="contact">
         <div className="quote-section__intro">
@@ -719,10 +564,10 @@ function HomePage() {
           <a href="/lawn-guide">LawnGuide</a>
           <a href="/lawn-calculator">Calculator</a>
           <a href={LAWNBRAIN_URL}>LawnBrain</a>
-          <a href={LAWNLEAGUE_URL}>Lawn League</a>
+          <a href={LAWNLEAGUE_URL}>LawnLeague</a>
           <a href="/shop">Shop</a>
           <a href="/shop#adventures">Children’s books &amp; cards</a>
-          <a href="#hire">Equipment hire</a>
+          <a href="/lawn-renovations#hire">Equipment hire</a>
           <a href="#contact">Contact</a>
         </div>
         <div className="footer-links">
