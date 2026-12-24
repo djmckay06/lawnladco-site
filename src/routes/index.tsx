@@ -5,6 +5,7 @@ import {
   Award,
   GraduationCap,
   BadgeCheck,
+  Bot,
   Brain,
   CalendarCheck,
   Check,
@@ -172,6 +173,24 @@ const ecosystem = [
       'Explore the Lawn Lad range being built around the same needs LawnBrain identifies in your lawn.',
     href: '/shop',
     action: 'Visit the shop',
+  },
+  {
+    icon: Sprout,
+    eyebrow: 'Lawn Care',
+    title: 'Leave the upkeep to us.',
+    description:
+      'Compare monthly packages for regular mowing and edging, seasonal fertilising and year-round lawn care.',
+    href: '#packages',
+    action: 'Compare monthly packages',
+  },
+  {
+    icon: Bot,
+    eyebrow: 'LawnBot',
+    title: 'Robotic mowing is coming.',
+    description:
+      'Register your interest in our upcoming robotic mowing subscription for Bargara, Innes Park and Headlands.',
+    href: '/lawnbot',
+    action: 'Explore LawnBot',
   },
 ]
 
