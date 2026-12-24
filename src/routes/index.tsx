@@ -90,7 +90,7 @@ const packages = [
   {
     name: 'Essential',
     eyebrow: 'Regular maintenance',
-    price: '65',
+    price: '200',
     description: 'The reliable foundation for a tidy, well-kept property.',
     features: [
       'Regular mowing',
@@ -103,7 +103,7 @@ const packages = [
   {
     name: 'Plus',
     eyebrow: 'Maintenance + care',
-    price: '95',
+    price: '275',
     description: 'Ongoing maintenance with the treatments your lawn needs to thrive.',
     featured: true,
     features: [
@@ -118,7 +118,7 @@ const packages = [
   {
     name: 'Premium',
     eyebrow: 'Complete lawn program',
-    price: '115',
+    price: '300',
     description: 'Proactive, year-round care for a lawn that stays one step ahead.',
     features: [
       'Everything in Plus',
@@ -497,7 +497,7 @@ function HomePage() {
               <span className="package-card__eyebrow">{plan.eyebrow}</span>
               <h3>{plan.name}</h3>
               <p>{plan.description}</p>
-              <div className="price"><sup>from $</sup><strong>{plan.price}</strong><span>/ visit</span></div>
+              <div className="price"><sup>from $</sup><strong>{plan.price}</strong><span>/ month</span></div>
               <ul>
                 {plan.features.map((feature) => (
                   <li key={feature}><span><Check size={13} /></span>{feature}</li>
