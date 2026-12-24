@@ -1,5 +1,6 @@
 import SiteHeader from '../components/SiteHeader'
 import { createFileRoute } from '@tanstack/react-router'
+import { useState } from 'react'
 import {
   ArrowRight,
   BatteryCharging,
@@ -58,6 +59,81 @@ const partnerBenefits = [
   'A youth-enterprise story connecting practical work, technology and sustainability',
 ]
 
+type EnergyInputs = {
+  hours: string
+  weeks: string
+  petrolPrice: string
+  petrolRate: string
+  electricityPrice: string
+  electricityRate: string
+}
+
+const initialEnergyInputs: EnergyInputs = {
+  hours: '15',
+  weeks: '48',
+  petrolPrice: '1.90',
+  petrolRate: '1.4',
+  electricityPrice: '0.30',
+  electricityRate: '1.595',
+}
+
+const energyFields: { key: keyof EnergyInputs; label: string; step: string; max: number }[] = [
+  { key: 'hours', label: 'Mowing hours per week', step: '0.5', max: 168 },
+  { key: 'weeks', label: 'Working weeks per year', step: '1', max: 52 },
+  { key: 'petrolPrice', label: 'Petrol price (A$/L)', step: '0.01', max: 100 },
+  { key: 'petrolRate', label: 'Petrol use (L/hour)', step: '0.1', max: 100 },
+  { key: 'electricityPrice', label: 'Electricity price (A$/kWh)', step: '0.01', max: 100 },
+  { key: 'electricityRate', label: 'Electricity from socket (kWh/hour of mowing)', step: '0.001', max: 100 },
+]
+
+function EnergyCalculator() {
+  const [inputs, setInputs] = useState<EnergyInputs>(initialEnergyInputs)
+  const valid = energyFields.every(({ key, max }) => inputs[key].trim() !== '' && Number.isFinite(Number(inputs[key])) && Number(inputs[key]) >= 0 && Number(inputs[key]) <= max)
+  const annualHours = Number(inputs.hours) * Number(inputs.weeks)
+  const petrol = annualHours * Number(inputs.petrolPrice) * Number(inputs.petrolRate)
+  const electric = annualHours * Number(inputs.electricityPrice) * Number(inputs.electricityRate)
+  const difference = petrol - electric
+  const maxCost = Math.max(petrol, electric, 1)
+  const currency = (amount: number) => new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', maximumFractionDigits: 0 }).format(amount)
+
+  return (
+    <div className="rounded-3xl border border-[#173f27]/15 bg-white p-5 shadow-[0_18px_55px_rgba(12,41,25,.07)] sm:p-8">
+      <h3 className="font-[Manrope] text-2xl font-extrabold">Petrol vs electric</h3>
+      <p className="mb-5 mt-2 text-sm text-[#5f6962]">Change any of the example values below.</p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {energyFields.map(({ key, label, step, max }) => (
+          <label key={key} className="grid content-start gap-2 text-sm font-semibold text-[#173f27]">
+            {label}
+            <input type="number" min="0" max={max} step={step} inputMode="decimal" value={inputs[key]} onChange={event => setInputs(current => ({ ...current, [key]: event.target.value }))} className="min-w-0 rounded-lg border border-[#173f27]/25 bg-[#faf9f5] px-3 py-2.5 text-base text-[#122117] outline-offset-2 focus-visible:outline-[#2e6740]" />
+          </label>
+        ))}
+      </div>
+      <button type="button" onClick={() => setInputs(initialEnergyInputs)} className="mt-4 text-sm font-bold text-[#2e6740] underline underline-offset-4">Reset example values</button>
+      <div className="mt-6 border-t border-[#173f27]/15 pt-5" aria-live="polite">
+        {!valid ? <p className="text-sm font-semibold text-[#8b361e]">Enter a valid non-negative value for every field within its allowed range.</p> : (
+          <>
+            <p className="text-sm font-bold text-[#5f6962]">Estimated annual energy costs</p>
+            {[{ label: 'Petrol', value: petrol, colour: 'bg-[#8a8e85]' }, { label: 'Electric', value: electric, colour: 'bg-[#2e6740]' }].map(item => (
+              <div key={item.label} className="mt-4">
+                <div className="flex items-center justify-between gap-2 text-sm font-semibold">
+                  <span>{item.label}</span><span>{currency(item.value)}</span>
+                </div>
+                <div className="mt-2 h-3 overflow-hidden rounded-full bg-[#e8e9e3]" aria-hidden="true"><div className={`h-full rounded-full ${item.colour}`} style={{ width: `${item.value / maxCost * 100}%` }} /></div>
+              </div>
+            ))}
+            <div className="mt-6 rounded-xl bg-[#f3f0e8] p-4">
+              <p className="text-sm font-semibold text-[#5f6962]">{difference >= 0 ? 'Estimated electric energy savings per year' : 'Estimated extra electric energy cost per year'}</p>
+              <p className="mt-1 font-[Manrope] text-3xl font-extrabold text-[#173f27]">{currency(Math.abs(difference))}</p>
+              {petrol > 0 && <p className="mt-1 text-sm text-[#5f6962]">{(Math.abs(difference) / petrol * 100).toFixed(1)}% {difference >= 0 ? 'lower' : 'higher'} than petrol energy costs</p>}
+            </div>
+          </>
+        )}
+      </div>
+      <p className="mt-5 text-xs leading-5 text-[#5f6962]">Energy only, at equal operating hours. Actual area covered and productivity may differ. Excludes purchase price, batteries, servicing, labour, solar installation and other costs. Default energy prices are illustrative, not live tariffs; use your own fuel receipts and electricity bill. Electric consumption includes charging losses in the example.</p>
+    </div>
+  )
+}
+
 function GreenFleetPage() {
 
   return (
@@ -82,10 +158,10 @@ function GreenFleetPage() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a
-                href="#project"
+                href="#energy-calculator"
                 className="inline-flex min-h-12 items-center gap-2 bg-[#d6ac47] px-6 text-sm font-extrabold uppercase tracking-[.08em] text-[#0c2919] transition hover:bg-[#efcc73]"
               >
-                Explore the project <ArrowRight size={18} />
+                Compare energy costs <ArrowRight size={18} />
               </a>
               <a
                 href="mailto:info@lawnladco.com.au?subject=Green%20Fleet%20Partnership"
@@ -173,6 +249,40 @@ function GreenFleetPage() {
               )
             })}
           </div>
+        </div>
+      </section>
+
+      <section id="energy-calculator" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+        <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
+          <div>
+            <span className="text-xs font-extrabold uppercase tracking-[.16em] text-[#2e6740]">Compare operating costs</span>
+            <h2 className="mt-4 font-[Manrope] text-4xl font-extrabold tracking-[-.045em] sm:text-5xl">Less fuel. Same mint finish.</h2>
+            <p className="mt-5 text-lg leading-8 text-[#5f6962]">
+              What could switching to electric equipment mean for a lawn care business? Explore an illustrative annual energy-cost comparison in Australian dollars, then change the inputs to match your own equipment and bills.
+            </p>
+            <p className="mt-4 leading-7 text-[#5f6962]">
+              These are example assumptions, not measured Lawn Lad Co. results. The starting consumption rates are based on a manufacturer’s cylinder mower comparison, not our proposed ride-on mower.
+            </p>
+          </div>
+          <EnergyCalculator />
+        </div>
+        <div className="mt-12 border-t border-[#173f27]/15 pt-10">
+          <span className="text-xs font-extrabold uppercase tracking-[.16em] text-[#2e6740]">2027 research plan</span>
+          <h2 className="mt-3 font-[Manrope] text-3xl font-extrabold tracking-[-.035em] sm:text-4xl">The Green Fleet Challenge</h2>
+          <p className="mt-4 max-w-3xl leading-7 text-[#5f6962]">Our aim is to test comparable petrol and battery-powered equipment on real jobs in the Wide Bay, then share what we learn once the results are available.</p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            {[
+              { title: 'Match the work', text: 'Compare similar areas, grass conditions, cut heights and finish quality. Record mowing time and area completed.' },
+              { title: 'Measure the energy', text: 'Record litres of fuel, wall-socket kWh, charging wait time, battery performance and noise under comparable conditions.' },
+              { title: 'Report the results', text: 'Use real cost per hour and per area, track maintenance and productivity, and estimate emissions using appropriate Australian factors.' },
+            ].map(item => (
+              <article key={item.title} className="rounded-2xl border border-[#173f27]/15 bg-white p-5">
+                <h3 className="font-[Manrope] text-lg font-extrabold">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#5f6962]">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-5 text-sm leading-6 text-[#5f6962]">The trial is planned, not a current all-electric service. You can also explore our upcoming robotic mowing concept, <a href="/lawnbot" className="font-bold text-[#2e6740] underline underline-offset-4">LawnBot</a>.</p>
         </div>
       </section>
 
